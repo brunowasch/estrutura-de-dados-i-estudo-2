@@ -67,7 +67,7 @@ public class ListaDuplamenteEncadeada {
         return false;
     }
 
-    public void removerDesejado(int numero) {
+    public boolean removerDesejado(int numero) {
         Nodo numeroAux = this.getCabeca();
         Nodo numeroAuxAnterior = null;
         while (numeroAux != null && numeroAux.getNumero() != numero) {
@@ -78,14 +78,16 @@ public class ListaDuplamenteEncadeada {
         if (numeroAuxAnterior == null) {
             this.setCabeca(numeroAux.getProximo());
             numeroAux.setAnterior(null);
-            return;
+            return true;
         }
 
         if (numeroAux != null) {
             numeroAuxAnterior.setProximo(numeroAux.getProximo());
             if (numeroAux.getProximo() != null)
                 numeroAux.getProximo().setAnterior(numeroAuxAnterior);
+            return true;
         }
+        return false;
     }
 
     public void removerTodos() {
@@ -93,5 +95,27 @@ public class ListaDuplamenteEncadeada {
         this.setCauda(null);
     }
 
+    public void imprimirInicioAoFim() {
+        Nodo nodoAux = this.getCabeca();
+        while (nodoAux != null) {
+            if (nodoAux.getProximo() == null)
+                System.out.print("Número: " + nodoAux.getNumero());
+            else
+                System.out.print("Número: " + nodoAux.getNumero() + " -> ");
+            nodoAux = nodoAux.getProximo();
+        }
+        System.out.println();
+    }
     
+    public void imprimirFimAoInicio() {
+        Nodo nodoAux = this.getCauda();
+        while (nodoAux != null) {
+            if (nodoAux.getAnterior() == null)
+                System.out.print("Número: " + nodoAux.getNumero());
+            else
+                System.out.print("Número: " + nodoAux.getNumero() + " -> ");
+            nodoAux = nodoAux.getAnterior();
+        }
+        System.out.println();
+    }
 }
